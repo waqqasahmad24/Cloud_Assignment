@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">S</div>
+            <span>Student Portal</span>
+        </div>
+        <span class="status">Lab Project</span>
+    </header>
+
+    <main class="page">
+        <section class="welcome">
+            <p class="eyebrow">STUDENT MANAGEMENT SYSTEM</p>
+            <h1>Welcome to the Student Portal</h1>
+            <p class="intro">
+                A simple Flask web application prepared for deployment
+                on Microsoft Azure App Service.
+            </p>
+        </section>
+
+        <section class="summary">
+            <div class="summary-card">
+                <span class="summary-label">Total students</span>
+                <strong>{{ students|length }}</strong>
+                <span class="summary-note">Sample records</span>
+            </div>
+            <div class="summary-card">
+                <span class="summary-label">Application</span>
+                <strong>Running</strong>
+                <span class="summary-note">Flask + Python</span>
+            </div>
+        </section>
+
+        <section class="students-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DIRECTORY</p>
+                    <h2>Student Records</h2>
+                </div>
+                <span class="record-count">{{ students|length }} records</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student name</th>
+                            <th>Program</th>
+                            <th>Semester</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td class="student-id">#{{ student.id }}</td>
+                            <td class="student-name">{{ student.name }}</td>
+                            <td>{{ student.program }}</td>
+                            <td><span class="semester">Semester {{ student.semester }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">
+                These are example records stored in the Python file.
+                This first lab version does not use a database.
+            </p>
+        </section>
+
+        <footer>
+            <span>Student Portal</span>
+            <span>Built with Python and Flask</span>
+        </footer>
+    </main>
+</body>
+
+</html>
